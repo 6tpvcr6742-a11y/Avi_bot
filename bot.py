@@ -548,6 +548,7 @@ async def back_to_sizes_from_item(callback: CallbackQuery, state: FSMContext):
     await callback.answer()
 
 
+@router.message(Command("sizes"))
 @router.message(F.text == "📏 Гайды по размерам")
 async def menu_guides(message: Message, state: FSMContext):
     guides = db.list_guides()
