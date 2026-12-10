@@ -363,7 +363,7 @@ async def start(message: Message, state: FSMContext):
 @router.message(F.text == "⬅️ Главное меню")
 async def menu_button(message: Message, state: FSMContext):
     await state.clear()
-    await message.answer("Главное меню:", reply_markup=kb.main_reply_kb())
+    await message.answer("Главное меню:", reply_markup=ReplyKeyboardRemove())
 
 
 @router.callback_query(F.data == "menu")
