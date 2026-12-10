@@ -603,11 +603,8 @@ logging.info(
     os.getenv("SHARED_DIR"),
     os.path.exists(config.DB_PATH),
 )
-
 db.init_db()
 bot = Bot(token=config.BOT_TOKEN)
-
-# Команды, отображаемые в меню Telegram
 commands = [
     BotCommand(command="start", description="🏠 Главное меню"),
     BotCommand(command="catalog", description="📦 Каталог"),
@@ -615,13 +612,11 @@ commands = [
     BotCommand(command="sizes", description="📏 Гайды по размерам"),
 ]
 await bot.set_my_commands(commands)
-
 dp = Dispatcher()
 throttling = ThrottlingMiddleware()
 dp.message.middleware(throttling)
 dp.callback_query.middleware(throttling)
 dp.include_router(router)
-
 await bot.delete_webhook(drop_pending_updates=True)
 await dp.start_polling(bot)
 
