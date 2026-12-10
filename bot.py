@@ -430,6 +430,7 @@ async def paginate_catalog(callback: CallbackQuery):
     await _send_catalog_item(callback, listings, index)
 
 
+@router.message(Command("categories"))
 @router.message(F.text == "🗂 По категориям")
 async def menu_categories(message: Message, state: FSMContext):
     categories = db.list_categories(active_only=True)
