@@ -373,7 +373,7 @@ async def back_to_menu_inline(callback: CallbackQuery, state: FSMContext):
         await callback.message.delete()
     except Exception:
         pass
-    await callback.message.answer("Главное меню:", reply_markup=kb.main_reply_kb())
+    await callback.message.answer("Главное меню:", reply_markup=ReplyKeyboardRemove())
     await callback.answer()
 
 
