@@ -356,7 +356,7 @@ async def start(message: Message, state: FSMContext):
     await state.clear()
     await message.answer(
         "Привет! Здесь можно посмотреть мои товары и подобрать размер перед покупкой 👇",
-        reply_markup=kb.main_reply_kb(),
+        reply_markup=ReplyKeyboardRemove(),
     )
 
 
