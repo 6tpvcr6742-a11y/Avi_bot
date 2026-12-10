@@ -411,6 +411,7 @@ async def _send_catalog_item(target, listings, index: int):
             await target.answer()
 
 
+@router.message(Command("catalog"))
 @router.message(F.text == "📦 Каталог")
 async def menu_catalog(message: Message, state: FSMContext):
     await state.clear()
