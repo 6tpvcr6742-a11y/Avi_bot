@@ -7,7 +7,7 @@ from aiogram import BaseMiddleware, Bot, Dispatcher, Router, F
 from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.types import Message, CallbackQuery, BotCommand
+from aiogram.types import Message, CallbackQuery, BotCommand, ReplyKeyboardRemove
 
 import config
 import database as db
