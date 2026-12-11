@@ -651,32 +651,38 @@ async def noop(callback: CallbackQuery):
 
 
 async def main():
-if not config.BOT_TOKEN:
-raise RuntimeError("Не задан BOT_TOKEN. См. README.md")
+    if not config.BOT_TOKEN:
+        raise RuntimeError("Не задан BOT_TOKEN. См. README.md")
 
-logging.info(
-    "DB_PATH=%s | DATA_DIR env=%r | SHARED_DIR env=%r | существует ли база до старта: %s",
-    config.DB_PATH,
-    os.getenv("DATA_DIR"),
-    os.getenv("SHARED_DIR"),
-    os.path.exists(config.DB_PATH),
-)
-db.init_db()
-bot = Bot(token=config.BOT_TOKEN)
-commands = [
-    BotCommand(command="start", description="🏠 Главное меню"),
-    BotCommand(command="catalog", description="📦 Каталог"),
-    BotCommand(command="categories", description="🗂 По категориям"),
-    BotCommand(command="sizes", description="📏 Гайды по размерам"),
-]
-await bot.set_my_commands(commands)
-dp = Dispatcher()
-throttling = ThrottlingMiddleware()
-dp.message.middleware(throttling)
-dp.callback_query.middleware(throttling)
-dp.include_router(router)
-await bot.delete_webhook(drop_pending_updates=True)
-await dp.start_polling(bot)
+    logging.info(
+        "DB_PATH=%s | DATA_DIR env=%r | SHARED_DIR env=%r | существует ли база до старта: %s",
+        config.DB_PATH,
+        os.getenv("DATA_DIR"),
+        os.getenv("SHARED_DIR"),
+        os.path.exists(config.DB_PATH),
+    )
+
+    db.init_db()
+    bot = Bot(token=config.BOT_TOKEN)
+
+    commands = [
+        BotCommand(command="start", description="🏠 Главное меню"),
+        BotCommand(command="catalog", description="📦 Каталог"),
+        BotCommand(command="categories", description="🗂 По категориям"),
+        BotCommand(command="sizes", description="📏 Гайды по размерам"),
+    ]
+
+    await bot.set_my_commands(commands)
+
+    dp = Dispatcher()
+    throttling = ThrottlingMiddleware()
+    dp.message.middleware(throttling)
+    dp.callback_query.middleware(throttling)
+    dp.include_router(router)
+
+    await bot.delete_webhook(drop_pending_updates=True)
+    await dp.start_polling(bot)
+
 
 if __name__ == "__main__":
-asyncio.run(main())
+    asyncio.run(main())
