@@ -62,6 +62,17 @@ def sizes_inline_kb(sizes):
 
     kb.adjust(3)
     return kb.as_markup()
+    
+    
+def guides_inline_kb(guides):
+    kb = InlineKeyboardBuilder()
+    for guide in guides:
+        kb.button(
+            text=guide["brand"],
+            callback_data=f"guide:{guide['brand']}"
+        )
+    kb.adjust(2)
+    return kb.as_markup()
 
 
 def catalog_item_kb(listing, index, total):
