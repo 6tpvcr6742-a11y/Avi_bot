@@ -43,6 +43,14 @@ def back_to_menu_kb():
     kb = InlineKeyboardBuilder()
     kb.button(text="⬅️ В меню", callback_data="menu")
     return kb.as_markup()
+    
+    
+def categories_inline_kb(categories):
+    kb = InlineKeyboardBuilder()
+    for category in categories:
+        kb.button(text=category, callback_data=f"category:{category}")
+    kb.adjust(2)
+    return kb.as_markup()
 
 
 def catalog_item_kb(listing, index, total):
