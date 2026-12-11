@@ -483,7 +483,7 @@ async def choose_category(message: Message, state: FSMContext):
 async def sizes_back_to_categories(message: Message, state: FSMContext):
     categories = db.list_categories(active_only=True)
     await state.set_state(Browse.categories)
-    await message.answer("Выбери категорию:", reply_markup=kb.categories_reply_kb(categories))
+    await message.answer("Выбери категорию:", reply_markup=kb.categories_inline_kb(categories))
 
 
 async def _send_filtered_item(target, state: FSMContext, index: int):
