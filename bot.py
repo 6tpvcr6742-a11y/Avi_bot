@@ -600,7 +600,7 @@ async def menu_guides(message: Message, state: FSMContext):
     await state.set_state(Browse.guides)
     await message.answer(
         "Выбери бренд, чтобы посмотреть, как подобрать размер:",
-        reply_markup=kb.guides_reply_kb(guides),
+        reply_markup=kb.guides_inline_kb(guides),
     )
 
 
