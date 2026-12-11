@@ -652,7 +652,7 @@ async def noop(callback: CallbackQuery):
 
 async def main():
 if not config.BOT_TOKEN:
-raise RuntimeError(“Не задан BOT_TOKEN. См. README.md”)
+raise RuntimeError("Не задан BOT_TOKEN. См. README.md")
 
 logging.info(
     "DB_PATH=%s | DATA_DIR env=%r | SHARED_DIR env=%r | существует ли база до старта: %s",
