@@ -577,14 +577,14 @@ async def back_to_sizes_from_item(callback: CallbackQuery, state: FSMContext):
         pass
     if not category:
         await state.clear()
-        await callback.message.answer("Главное меню:", reply_markup=kb.main_reply_kb())
+        await callback.message.answer("Главное меню:", reply_markup=ReplyKeyboardRemove())
         await callback.answer()
         return
     await state.set_state(Browse.sizes)
     sizes = db.list_sizes_in_category(category, active_only=True)
     await callback.message.answer(
         f"Категория «{category}». Выбери размер:",
-        reply_markup=kb.sizes_reply_kb(sizes),
+        reply_markup=kb.sizes_inline_kb(sizes),
     )
     await callback.answer()
 
