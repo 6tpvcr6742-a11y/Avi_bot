@@ -604,6 +604,26 @@ async def menu_guides(message: Message, state: FSMContext):
     )
 
 
+@router.callback_query(F.data.startswith("guide:"))
+async def choose_guide_callback(callback: CallbackQuery, state: FSMContext):
+    brand = callback.data.split(":", 1)[1]
+    guide = db.get_guide_by_brand(brand)
+
+    if not guide:
+        await callback.answer("Гайд не найден", show_alert=True)
+        return
+
+    if guide["photo_id"]:
+        await callback.message.answer_photo(
+            guide["photo_id"],
+            caption=guide["text"],
+        )
+    else:
+        await callback.message.answer(guide["text"])
+
+    await callback.answer()
+
+
 @router.message(Browse.guides)
 async def choose_guide(message: Message, state: FSMContext):
     brand = message.text.strip()
