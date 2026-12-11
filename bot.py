@@ -463,22 +463,6 @@ async def choose_category_callback(callback: CallbackQuery, state: FSMContext):
     await callback.answer()
 
 
-@router.message(Browse.categories)
-async def choose_category(message: Message, state: FSMContext):
-    category = message.text.strip()
-    categories = db.list_categories(active_only=True)
-    if category not in categories:
-        await message.answer("Выбери категорию кнопкой ниже 👇")
-        return
-    await state.update_data(browse_category=category, browse_size=None)
-    await state.set_state(Browse.sizes)
-    sizes = db.list_sizes_in_category(category, active_only=True)
-    await message.answer(
-        f"Категория «{category}». Выбери размер:",
-        reply_markup=kb.sizes_reply_kb(sizes),
-    )
-
-
 @router.message(F.text == "⬅️ Назад", Browse.sizes)
 async def sizes_back_to_categories(message: Message, state: FSMContext):
     categories = db.list_categories(active_only=True)
