@@ -61,6 +61,12 @@ def sizes_inline_kb(sizes):
         kb.button(text=size, callback_data=f"size:{size}")
 
     kb.adjust(3)
+    kb.row(
+        InlineKeyboardButton(
+            text="⬅️ К категориям",
+            callback_data="backcategories",
+        )
+    )
     return kb.as_markup()
     
     
