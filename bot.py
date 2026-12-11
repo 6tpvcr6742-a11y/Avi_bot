@@ -442,6 +442,27 @@ async def menu_categories(message: Message, state: FSMContext):
     await message.answer("Выбери категорию:", reply_markup=kb.categories_inline_kb(categories))
 
 
+@router.callback_query(F.data.startswith("category:"))
+async def choose_category_callback(callback: CallbackQuery, state: FSMContext):
+    category = callback.data.split(":", 1)[1]
+    categories = db.list_categories(active_only=True)
+
+    if category not in categories:
+        await callback.answer("Категория не найдена", show_alert=True)
+        return
+
+    await state.update_data(browse_category=category, browse_size=None)
+    await state.set_state(Browse.sizes)
+
+    sizes = db.list_sizes_in_category(category, active_only=True)
+
+    await callback.message.answer(
+        f"Категория «{category}». Выбери размер:",
+        reply_markup=kb.sizes_reply_kb(sizes),
+    )
+    await callback.answer()
+
+
 @router.message(Browse.categories)
 async def choose_category(message: Message, state: FSMContext):
     category = message.text.strip()
