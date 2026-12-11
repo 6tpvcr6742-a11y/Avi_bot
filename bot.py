@@ -435,7 +435,7 @@ async def paginate_catalog(callback: CallbackQuery):
 async def menu_categories(message: Message, state: FSMContext):
     categories = db.list_categories(active_only=True)
     if not categories:
-        await message.answer("Категорий пока нет.", reply_markup=kb.main_reply_kb())
+        await message.answer("Категорий пока нет.", reply_markup=ReplyKeyboardRemove())
         await state.clear()
         return
     await state.set_state(Browse.categories)
