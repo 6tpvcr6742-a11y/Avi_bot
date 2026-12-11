@@ -594,7 +594,7 @@ async def back_to_sizes_from_item(callback: CallbackQuery, state: FSMContext):
 async def menu_guides(message: Message, state: FSMContext):
     guides = db.list_guides()
     if not guides:
-        await message.answer("Гайдов пока нет.", reply_markup=kb.main_reply_kb())
+        await message.answer("Гайдов пока нет.", reply_markup=ReplyKeyboardRemove())
         await state.clear()
         return
     await state.set_state(Browse.guides)
