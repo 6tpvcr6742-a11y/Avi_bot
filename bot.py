@@ -458,7 +458,7 @@ async def choose_category_callback(callback: CallbackQuery, state: FSMContext):
 
     await callback.message.answer(
         f"Категория «{category}». Выбери размер:",
-        reply_markup=kb.sizes_reply_kb(sizes),
+        reply_markup=kb.sizes_inline_kb(sizes),
     )
     await callback.answer()
 
