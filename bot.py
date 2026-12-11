@@ -522,6 +522,26 @@ async def _send_filtered_item(target, state: FSMContext, index: int):
     finally:
         if is_callback:
             await target.answer()
+            
+
+@router.callback_query(F.data.startswith("size:"))
+async def choose_size_callback(callback: CallbackQuery, state: FSMContext):
+    value = callback.data.split(":", 1)[1]
+
+    data = await state.get_data()
+    category = data.get("browse_category")
+
+    sizes = db.list_sizes_in_category(category, active_only=True) if category else []
+
+    if value != "all" and value not in sizes:
+        await callback.answer("Размер не найден", show_alert=True)
+        return
+
+    await state.update_data(
+        browse_size=None if value == "all" else value
+    )
+
+    await _send_filtered_item(callback, state, 0)
 
 
 @router.message(Browse.sizes)
