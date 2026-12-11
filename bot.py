@@ -439,7 +439,7 @@ async def menu_categories(message: Message, state: FSMContext):
         await state.clear()
         return
     await state.set_state(Browse.categories)
-    await message.answer("Выбери категорию:", reply_markup=kb.categories_reply_kb(categories))
+    await message.answer("Выбери категорию:", reply_markup=kb.categories_inline_kb(categories))
 
 
 @router.message(Browse.categories)
