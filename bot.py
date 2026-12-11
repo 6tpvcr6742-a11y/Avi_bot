@@ -463,11 +463,21 @@ async def choose_category_callback(callback: CallbackQuery, state: FSMContext):
     await callback.answer()
 
 
-@router.message(F.text == "⬅️ Назад", Browse.sizes)
-async def sizes_back_to_categories(message: Message, state: FSMContext):
+@router.callback_query(F.data == "backcategories")
+async def sizes_back_to_categories(callback: CallbackQuery, state: FSMContext):
     categories = db.list_categories(active_only=True)
     await state.set_state(Browse.categories)
-    await message.answer("Выбери категорию:", reply_markup=kb.categories_inline_kb(categories))
+
+    try:
+        await callback.message.delete()
+    except Exception:
+        pass
+
+    await callback.message.answer(
+        "Выбери категорию:",
+        reply_markup=kb.categories_inline_kb(categories),
+    )
+    await callback.answer()
 
 
 async def _send_filtered_item(target, state: FSMContext, index: int):
