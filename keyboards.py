@@ -51,6 +51,17 @@ def categories_inline_kb(categories):
         kb.button(text=category, callback_data=f"category:{category}")
     kb.adjust(2)
     return kb.as_markup()
+    
+    
+def sizes_inline_kb(sizes):
+    kb = InlineKeyboardBuilder()
+    kb.button(text="Все размеры", callback_data="size:all")
+
+    for size in sizes:
+        kb.button(text=size, callback_data=f"size:{size}")
+
+    kb.adjust(3)
+    return kb.as_markup()
 
 
 def catalog_item_kb(listing, index, total):
